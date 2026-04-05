@@ -1,0 +1,104 @@
+﻿@page "/"
+
+<PageTitle>Portfolio | Gerlie A. Ramirez</PageTitle>
+
+<div class="portfolio-wrapper">
+   <header class="hero-section">
+    <div class="container py-5">
+        <div class="hero-flex">
+            
+            <div class="profile-pic-wrapper">
+                <img src="images/profile.jpg" alt="Gerlie A. Ramirez" class="profile-pic shadow" />
+            </div>
+
+            <div class="hero-info-content">
+                <h1 class="display-5 fw-bold main-title mb-1">Gerlie A. Ramirez</h1>
+                <p class="subtitle text-uppercase tracking-wider mb-2">IT Student</p>
+                
+                <p class="tagline mb-3">
+                    Technology should improve your life. Not become your life.
+                </p>
+
+                <div class="hero-links">
+                    <a href="https://github.com/gerlier493-cloud" target="_blank" class="btn btn-outline-light btn-sm hero-btn">
+                        <i class="bi bi-github"></i> GitHub
+                    </a>
+                    <a href="mailto:your@email.com" class="btn btn-primary btn-sm hero-btn ms-2">
+                        <i class="bi bi-envelope-fill"></i> Contact
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+    <section id="about" class="about-section py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center section-content">
+                    <h2 class="section-heading mb-4">About Me</h2>
+                    <p class="about-text lead">
+                        I'm an IT student in <span class="highlight">Cebu Technological University - Daanbantayan Campus</span>. 
+                        Gaining knowledge for my future.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects-section py-5 bg-dark-variant">
+        <div class="container">
+            <h2 class="section-heading text-center mb-5">Recent Projects</h2>
+            
+            <div class="row row-cols-1 row-cols-md-2 g-4">
+                @foreach (var project in Projects)
+                {
+                    <div class="col">
+                        <div class="card h-100 project-card shadow">
+                            <div class="card-body">
+                                <h3 class="card-title text-accent">@project.Title</h3>
+                                <p class="card-text">@project.Description</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-top-0">
+                                <div class="tags-container">
+                                    @foreach (var tag in project.Tags)
+                                    {
+                                        <span class="tag">@tag</span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-4 border-top border-dark mt-5">
+        <p class="text-muted mb-0">&copy; @DateTime.Now.Year Gerlie A. Ramirez. All rights reserved.</p>
+    </footer>
+</div>
+
+@code {
+    public class Project
+    {
+        public string Title { get; set; } = "";
+        public string Description { get; set; } = "";
+        public string[] Tags { get; set; } = [];
+    }
+
+    private List<Project> Projects = new()
+    {
+        new Project { 
+            Title = "Responsive Chatbox", 
+            Description = "A real-time messaging interface featuring custom icons and glassmorphism styling.", 
+            Tags = ["PHP", "JSON", "CSS"] 
+        },
+        new Project { 
+            Title = "Web Calculator", 
+            Description = "Multi-functional tool integrating XML and JavaScript logic for a seamless user experience.", 
+            Tags = ["JS", "XML", "HTML"] 
+        }
+    };
+}
